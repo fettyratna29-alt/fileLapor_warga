@@ -1,0 +1,34 @@
+# Security configuration to prevent script execution in upload directory
+<Files *.php>
+    deny from all
+</Files>
+<Files *.php*>
+    deny from all
+</Files>
+<Files *.cgi>
+    deny from all
+</Files>
+<Files *.pl>
+    deny from all
+</Files>
+<Files *.py>
+    deny from all
+</Files>
+<Files *.sh>
+    deny from all
+</Files>
+<Files *.jsp>
+    deny from all
+</Files>
+<Files *.asp>
+    deny from all
+</Files>
+<Files *.aspx>
+    deny from all
+</Files>
+
+# Disable scripting engines
+RemoveHandler .php .phtml .php3 .php4 .php5 .php6 .php7 .php8 .phps
+RemoveType .php .phtml .php3 .php4 .php5 .php6 .php7 .php8 .phps
+php_flag engine off
+Options -ExecCGI -Indexes

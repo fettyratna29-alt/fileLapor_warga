@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaporWarga - Aplikasi Pengaduan Masyarakat</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- App Styling -->
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Desktop Wrapper with Simulated Mobile Device -->
+    <div class="device-wrapper">
+        <div class="smartphone-frame">
+            <!-- Speaker & Camera Notch -->
+            <div class="smartphone-notch"></div>
+            
+            <!-- Smartphone Content Screen -->
+            <div class="smartphone-screen">
+                
+                <!-- Mobile Status Bar (Simulated on Desktop, hidden or customized on real mobile) -->
+                <div class="status-bar">
+                    <div class="status-bar-time" id="status-time">10:20</div>
+                    <div class="status-bar-icons">
+                        <!-- Network Icon (SVG) -->
+                        <svg class="icon-small" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.17 19.58 10.53 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                        <!-- Wifi Icon (SVG) -->
+                        <svg class="icon-small" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c-4.2 0-8 1.7-10.7 4.5l10.7 13.5 10.7-13.5C20 4.7 16.2 3 12 3zm0 3c3.1 0 5.9 1.2 8 3.2L12 19.3 4 9.2c2.1-2 4.9-3.2 8-3.2z"/></svg>
+                        <!-- Battery Icon (SVG) -->
+                        <svg class="icon-small" viewBox="0 0 24 24"><path fill="currentColor" d="M17 5H7a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3zm1 11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8z"/></svg>
+                    </div>
+                </div>
+
+                <!-- MAIN APP CONTAINER -->
+                <main id="app-container">
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: SPLASH / WELCOME                         -->
+                    <!-- ============================================== -->
+                    <section id="page-splash" class="app-page active">
+                        <div class="splash-content">
+                            <div class="splash-logo">
+                                <div class="logo-icon">📢</div>
+                                <h1>Lapor<span>Warga</span></h1>
+                                <p>Sistem Pengaduan Keamanan & Layanan Masyarakat</p>
+                            </div>
+                            <div class="splash-illustration">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'></path></svg>" alt="Illustration" class="pulse">
+                            </div>
+                            <div class="splash-buttons">
+                                <button class="btn btn-primary" onclick="navigateTo('login')">Masuk</button>
+                                <button class="btn btn-outline" onclick="navigateTo('register')">Daftar Akun Baru</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: LOGIN                                    -->
+                    <!-- ============================================== -->
+                    <section id="page-login" class="app-page">
+                        <div class="page-header-simple">
+                            <button class="back-btn" onclick="navigateTo('splash')">←</button>
+                            <h2>Masuk Akun</h2>
+                        </div>
+                        <div class="page-content scrollable">
+                            <div class="auth-brand">
+                                <h3>Selamat Datang Kembali</h3>
+                                <p>Silakan masuk menggunakan NIK atau alamat email Anda</p>
+                            </div>
+                            <form id="form-login" class="auth-form">
+                                <div class="form-group">
+                                    <label for="login-identity">Email atau NIK</label>
+                                    <input type="text" id="login-identity" placeholder="Contoh: 3201010101010001" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="login-password">Password</label>
+                                    <input type="password" id="login-password" placeholder="••••••••" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block btn-loading-target">Masuk Sekarang</button>
+                            </form>
+                            <p class="auth-footer">Belum punya akun? <a href="#" onclick="navigateTo('register')">Daftar di sini</a></p>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: REGISTER                                 -->
+                    <!-- ============================================== -->
+                    <section id="page-register" class="app-page">
+                        <div class="page-header-simple">
+                            <button class="back-btn" onclick="navigateTo('splash')">←</button>
+                            <h2>Daftar Akun</h2>
+                        </div>
+                        <div class="page-content scrollable">
+                            <div class="auth-brand">
+                                <h3>Buat Akun Warga</h3>
+                                <p>Lengkapi formulir berikut dengan data yang valid</p>
+                            </div>
+                            <form id="form-register" class="auth-form">
+                                <div class="form-group">
+                                    <label for="reg-nik">NIK (No. Induk Kependudukan)</label>
+                                    <input type="text" id="reg-nik" placeholder="16 digit nomor NIK KTP Anda" maxlength="16" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-nama">Nama Lengkap</label>
+                                    <input type="text" id="reg-nama" placeholder="Sesuai KTP Anda" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-email">Email</label>
+                                    <input type="email" id="reg-email" placeholder="Contoh: warga@gmail.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-telepon">Nomor Telepon</label>
+                                    <input type="tel" id="reg-telepon" placeholder="Contoh: 0812345678" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-password">Password</label>
+                                    <input type="password" id="reg-password" placeholder="Minimal 6 karakter" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block btn-loading-target">Daftar Akun</button>
+                            </form>
+                            <p class="auth-footer">Sudah punya akun? <a href="#" onclick="navigateTo('login')">Masuk</a></p>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: HOME WARGA (CITIZEN HOME)                -->
+                    <!-- ============================================== -->
+                    <section id="page-home-warga" class="app-page">
+                        <div class="app-header">
+                            <div class="user-profile-header">
+                                <div class="avatar">👤</div>
+                                <div class="header-text">
+                                    <span class="greeting">Halo, Selamat Hari Ini</span>
+                                    <h4 id="home-warga-name" class="user-fullname">Nama Warga</h4>
+                                </div>
+                            </div>
+                            <div class="app-logo-badge">📢 LaporWarga</div>
+                        </div>
+                        <div class="page-content scrollable">
+                            <!-- Statistics Panel -->
+                            <div class="stats-grid">
+                                <div class="stat-card pending" onclick="navigateTo('riwayat-warga', 'pending')">
+                                    <span class="stat-val" id="stat-warga-pending">0</span>
+                                    <span class="stat-lbl">Pending</span>
+                                </div>
+                                <div class="stat-card proses" onclick="navigateTo('riwayat-warga', 'proses')">
+                                    <span class="stat-val" id="stat-warga-proses">0</span>
+                                    <span class="stat-lbl">Proses</span>
+                                </div>
+                                <div class="stat-card selesai" onclick="navigateTo('riwayat-warga', 'selesai')">
+                                    <span class="stat-val" id="stat-warga-selesai">0</span>
+                                    <span class="stat-lbl">Selesai</span>
+                                </div>
+                            </div>
+
+                            <!-- Banner Card -->
+                            <div class="promo-banner">
+                                <div class="banner-text">
+                                    <h5>Ada Kejadian Sekitar?</h5>
+                                    <p>Laporkan segera kondisi jalan, keamanan, lingkungan, atau sarana umum bermasalah.</p>
+                                </div>
+                                <button class="btn btn-light btn-sm" onclick="navigateTo('buat-laporan')">Buat Laporan</button>
+                            </div>
+
+                            <!-- List Laporan Terbaru -->
+                            <div class="section-title-bar">
+                                <h3>Laporan Terbaru Anda</h3>
+                                <a href="#" onclick="navigateTo('riwayat-warga')">Lihat Semua</a>
+                            </div>
+                            <div class="reports-list-container" id="home-warga-list">
+                                <!-- Dynamic JS Injection -->
+                                <div class="empty-state">
+                                    <div class="empty-icon">📂</div>
+                                    <p>Belum ada laporan yang Anda buat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: BUAT LAPORAN                             -->
+                    <!-- ============================================== -->
+                    <section id="page-buat-laporan" class="app-page">
+                        <div class="page-header-simple">
+                            <button class="back-btn" onclick="navigateTo('home-warga')">←</button>
+                            <h2>Buat Pengaduan</h2>
+                        </div>
+                        <div class="page-content scrollable">
+                            <form id="form-buat-laporan" class="standard-form" enctype="multipart/form-data">
+                                <div class="form-group">
+                                    <label for="lapor-judul">Judul Pengaduan</label>
+                                    <input type="text" id="lapor-judul" placeholder="Contoh: Lubang Besar di Jalan Raya" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lapor-kategori">Kategori Pengaduan</label>
+                                    <select id="lapor-kategori" required>
+                                        <option value="">-- Pilih Kategori --</option>
+                                        <!-- Dynamic JS Options -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lapor-tanggal">Tanggal Kejadian</label>
+                                    <input type="date" id="lapor-tanggal" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lapor-isi">Isi Pengaduan / Deskripsi</label>
+                                    <textarea id="lapor-isi" rows="5" placeholder="Jelaskan secara detail lokasi, kronologi, dan kondisi terkini..." required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lapor-foto">Lampiran Foto Pendukung (Opsional, Max 2MB)</label>
+                                    <div class="file-upload-wrapper">
+                                        <input type="file" id="lapor-foto" accept="image/*" class="file-upload-input">
+                                        <div class="file-upload-design">
+                                            <span class="upload-icon">📷</span>
+                                            <span class="upload-text" id="upload-filename-text">Pilih atau ambil foto</span>
+                                        </div>
+                                    </div>
+                                    <div id="image-upload-preview" class="hidden">
+                                        <img src="" alt="Preview">
+                                        <button type="button" class="btn-remove-image" id="btn-clear-image">Hapus</button>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block btn-loading-target">Kirim Pengaduan</button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: RIWAYAT LAPORAN WARGA                    -->
+                    <!-- ============================================== -->
+                    <section id="page-riwayat-warga" class="app-page">
+                        <div class="page-header-simple no-back">
+                            <h2>Riwayat Pengaduan</h2>
+                        </div>
+                        <div class="page-content scrollable">
+                            <!-- Filter Pills -->
+                            <div class="filter-pills">
+                                <button class="pill active" data-filter="all" onclick="filterWargaReports('all')">Semua</button>
+                                <button class="pill" data-filter="pending" onclick="filterWargaReports('pending')">Pending</button>
+                                <button class="pill" data-filter="proses" onclick="filterWargaReports('proses')">Proses</button>
+                                <button class="pill" data-filter="selesai" onclick="filterWargaReports('selesai')">Selesai</button>
+                                <button class="pill" data-filter="ditolak" onclick="filterWargaReports('ditolak')">Ditolak</button>
+                            </div>
+                            
+                            <!-- Search -->
+                            <div class="search-box">
+                                <input type="text" id="warga-search-input" placeholder="Cari laporan..." onkeyup="searchWargaReports()">
+                            </div>
+
+                            <div class="reports-list-container" id="warga-riwayat-list">
+                                <!-- Dynamic JS -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: DETAIL LAPORAN (SHARED WARGA & ADMIN)    -->
+                    <!-- ============================================== -->
+                    <section id="page-detail-laporan" class="app-page">
+                        <div class="page-header-simple">
+                            <button class="back-btn" id="detail-back-btn" onclick="goBackFromDetail()">←</button>
+                            <h2>Detail Pengaduan</h2>
+                        </div>
+                        <div class="page-content scrollable">
+                            <div class="detail-card">
+                                <div class="detail-meta">
+                                    <span class="detail-tag" id="detail-category">Kategori</span>
+                                    <span class="detail-date" id="detail-date">Tanggal</span>
+                                </div>
+                                <h3 id="detail-title" class="detail-title">Judul Laporan</h3>
+                                
+                                <div class="detail-reporter-badge" id="detail-reporter-container">
+                                    <div class="reporter-avatar">👤</div>
+                                    <div class="reporter-info">
+                                        <h5 id="detail-reporter-name">Nama Pelapor</h5>
+                                        <p>NIK: <span id="detail-reporter-nik">000</span> | Telp: <span id="detail-reporter-telp">08</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="detail-body">
+                                    <p id="detail-content">Isi detail laporan...</p>
+                                </div>
+
+                                <!-- Image attachment -->
+                                <div class="detail-image-container hidden" id="detail-image-box">
+                                    <h5>Foto Pendukung</h5>
+                                    <img id="detail-image" src="" alt="Lampiran Laporan" class="zoomable-image">
+                                </div>
+
+                                <!-- Progress Timeline -->
+                                <div class="detail-progress-section">
+                                    <h5>Status Laporan</h5>
+                                    <div class="status-timeline">
+                                        <div class="timeline-step" id="step-pending">
+                                            <div class="step-bullet">1</div>
+                                            <div class="step-info">
+                                                <h6>Pending</h6>
+                                                <p>Laporan diterima dan menunggu verifikasi.</p>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-step" id="step-proses">
+                                            <div class="step-bullet">2</div>
+                                            <div class="step-info">
+                                                <h6>Proses Kerja</h6>
+                                                <p>Laporan sedang ditindaklanjuti oleh instansi terkait.</p>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-step" id="step-final">
+                                            <div class="step-bullet" id="bullet-final">3</div>
+                                            <div class="step-info">
+                                                <h6 id="text-final-title">Selesai</h6>
+                                                <p id="text-final-desc">Laporan telah diselesaikan / ditindaklanjuti.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Admin Response Card -->
+                                <div class="admin-feedback-card hidden" id="detail-feedback-box">
+                                    <div class="feedback-header">
+                                        <span class="feedback-icon">💬</span>
+                                        <h5>Tanggapan / Catatan Admin</h5>
+                                    </div>
+                                    <p id="detail-feedback-text">Catatan tanggapan admin...</p>
+                                </div>
+                                
+                                <!-- Admin Action Panel (Visible to admin only) -->
+                                <div class="admin-action-panel hidden" id="detail-admin-action">
+                                    <hr class="section-divider">
+                                    <h4>Tindakan Administrator</h4>
+                                    <form id="form-update-status" class="standard-form">
+                                        <div class="form-group">
+                                            <label for="admin-update-status">Ubah Status Laporan</label>
+                                            <select id="admin-update-status" required>
+                                                <option value="pending">Pending (Menunggu Verifikasi)</option>
+                                                <option value="proses">Proses (Tindak Lanjut)</option>
+                                                <option value="selesai">Selesai (Ditindaklanjuti)</option>
+                                                <option value="ditolak">Ditolak</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="admin-feedback-note">Catatan / Tanggapan Tambahan</label>
+                                            <textarea id="admin-feedback-note" rows="3" placeholder="Tuliskan catatan tindak lanjut atau alasan jika ditolak..." required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-block btn-loading-target">Simpan Tindakan</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: PROFILE                                  -->
+                    <!-- ============================================== -->
+                    <section id="page-profile" class="app-page">
+                        <div class="page-header-simple no-back">
+                            <h2>Profil Saya</h2>
+                        </div>
+                        <div class="page-content scrollable">
+                            <!-- Profile Details Card -->
+                            <div class="profile-card">
+                                <div class="profile-avatar">👤</div>
+                                <h3 id="profile-name">Nama Lengkap</h3>
+                                <p class="profile-role-tag" id="profile-role">Warga Negara</p>
+                            </div>
+
+                            <!-- Profile Settings Form -->
+                            <div class="profile-section-title">Informasi Pribadi</div>
+                            <form id="form-profile-update" class="standard-form">
+                                <div class="form-group">
+                                    <label>NIK (Tidak Dapat Diubah)</label>
+                                    <input type="text" id="profile-nik" disabled class="input-disabled">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-edit-name">Nama Lengkap</label>
+                                    <input type="text" id="profile-edit-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-edit-email">Email</label>
+                                    <input type="email" id="profile-edit-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-edit-phone">Nomor Telepon</label>
+                                    <input type="tel" id="profile-edit-phone" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm btn-loading-target">Perbarui Profil</button>
+                            </form>
+
+                            <!-- Change Password Form -->
+                            <div class="profile-section-title">Keamanan Akun</div>
+                            <form id="form-change-password" class="standard-form">
+                                <div class="form-group">
+                                    <label for="pwd-current">Password Saat Ini</label>
+                                    <input type="password" id="pwd-current" placeholder="••••••••" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pwd-new">Password Baru</label>
+                                    <input type="password" id="pwd-new" placeholder="Minimal 6 karakter" required>
+                                </div>
+                                <button type="submit" class="btn btn-outline btn-sm btn-loading-target">Ubah Password</button>
+                            </form>
+
+                            <div style="margin-top: 30px; margin-bottom: 20px;">
+                                <button class="btn btn-danger btn-block" onclick="handleLogout()">Keluar Aplikasi</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: ADMIN DASHBOARD                          -->
+                    <!-- ============================================== -->
+                    <section id="page-admin-dashboard" class="app-page">
+                        <div class="app-header">
+                            <div class="user-profile-header">
+                                <div class="avatar">⚙️</div>
+                                <div class="header-text">
+                                    <span class="greeting">Mode Administrator</span>
+                                    <h4 id="admin-name" class="user-fullname">Admin Name</h4>
+                                </div>
+                            </div>
+                            <div class="app-logo-badge admin">ADMIN</div>
+                        </div>
+                        <div class="page-content scrollable">
+                            <!-- Grid Statistics -->
+                            <div class="admin-stats-summary">
+                                <div class="admin-stat-primary">
+                                    <span class="num" id="stat-admin-total">0</span>
+                                    <span class="lbl">Total Laporan Warga</span>
+                                </div>
+                                <div class="admin-stat-primary sub">
+                                    <span class="num" id="stat-admin-users">0</span>
+                                    <span class="lbl">Total Warga Terdaftar</span>
+                                </div>
+                            </div>
+
+                            <div class="stats-grid admin">
+                                <div class="stat-card pending">
+                                    <span class="stat-val" id="stat-admin-pending">0</span>
+                                    <span class="stat-lbl">Pending</span>
+                                </div>
+                                <div class="stat-card proses">
+                                    <span class="stat-val" id="stat-admin-proses">0</span>
+                                    <span class="stat-lbl">Proses</span>
+                                </div>
+                                <div class="stat-card selesai">
+                                    <span class="stat-val" id="stat-admin-selesai">0</span>
+                                    <span class="stat-lbl">Selesai</span>
+                                </div>
+                                <div class="stat-card ditolak">
+                                    <span class="stat-val" id="stat-admin-ditolak">0</span>
+                                    <span class="stat-lbl">Ditolak</span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Links -->
+                            <div class="section-title-bar">
+                                <h3>Pintasan Kelola</h3>
+                            </div>
+                            <div class="admin-shortcuts">
+                                <button class="btn btn-outline btn-block" onclick="navigateTo('admin-reports')">📁 Kelola Laporan Masuk</button>
+                                <button class="btn btn-outline btn-block" onclick="navigateTo('admin-categories')">🏷️ Kelola Kategori Pengaduan</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: ADMIN KELOLA LAPORAN (MANAGE REPORTS)    -->
+                    <!-- ============================================== -->
+                    <section id="page-admin-reports" class="app-page">
+                        <div class="page-header-simple no-back">
+                            <h2>Kelola Laporan Warga</h2>
+                        </div>
+                        <div class="page-content scrollable">
+                            <!-- Filter & Search -->
+                            <div class="search-box">
+                                <input type="text" id="admin-search-input" placeholder="Cari berdasarkan judul/pelapor..." onkeyup="searchAdminReports()">
+                            </div>
+                            
+                            <div class="filter-row">
+                                <div class="filter-col">
+                                    <label for="admin-filter-status">Status</label>
+                                    <select id="admin-filter-status" onchange="filterAdminReports()">
+                                        <option value="all">Semua Status</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="proses">Proses</option>
+                                        <option value="selesai">Selesai</option>
+                                        <option value="ditolak">Ditolak</option>
+                                    </select>
+                                </div>
+                                <div class="filter-col">
+                                    <label for="admin-filter-category">Kategori</label>
+                                    <select id="admin-filter-category" onchange="filterAdminReports()">
+                                        <option value="all">Semua Kategori</option>
+                                        <!-- Dynamic JS -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="reports-list-container" id="admin-reports-list">
+                                <!-- Dynamic JS List -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============================================== -->
+                    <!-- PAGE: ADMIN KELOLA KATEGORI (MANAGE CATEGORIES)-->
+                    <!-- ============================================== -->
+                    <section id="page-admin-categories" class="app-page">
+                        <div class="page-header-simple no-back">
+                            <h2>Kelola Kategori</h2>
+                        </div>
+                        <div class="page-content scrollable">
+                            <!-- Category Add Form -->
+                            <div class="admin-category-form-box">
+                                <h4 id="category-form-title">Tambah Kategori Baru</h4>
+                                <form id="form-category" class="standard-form">
+                                    <input type="hidden" id="category-edit-id" value="">
+                                    <div class="form-group">
+                                        <label for="category-name-input">Nama Kategori</label>
+                                        <input type="text" id="category-name-input" placeholder="Contoh: Layanan Kependudukan" required>
+                                    </div>
+                                    <div style="display:flex; gap:10px;">
+                                        <button type="submit" id="category-submit-btn" class="btn btn-primary btn-sm btn-loading-target">Tambah</button>
+                                        <button type="button" id="category-cancel-btn" class="btn btn-outline btn-sm hidden" onclick="resetCategoryForm()">Batal</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="profile-section-title" style="margin-top:20px;">Daftar Kategori Terdaftar</div>
+                            <div class="categories-list" id="admin-categories-list">
+                                <!-- Dynamic JS Table/List -->
+                            </div>
+                        </div>
+                    </section>
+
+                </main>
+
+                <!-- TAB NAV BAR: WARGA NAVIGATION -->
+                <nav class="bottom-nav hidden" id="warga-nav">
+                    <button class="nav-item active" onclick="navigateTo('home-warga')">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-label">Beranda</span>
+                    </button>
+                    <button class="nav-item" onclick="navigateTo('riwayat-warga')">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-label">Riwayat</span>
+                    </button>
+                    <button class="nav-item action-btn-nav" onclick="navigateTo('buat-laporan')">
+                        <div class="circle-btn">+</div>
+                    </button>
+                    <button class="nav-item" onclick="navigateTo('profile')">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-label">Profil</span>
+                    </button>
+                </nav>
+
+                <!-- TAB NAV BAR: ADMIN NAVIGATION -->
+                <nav class="bottom-nav hidden" id="admin-nav">
+                    <button class="nav-item active" onclick="navigateTo('admin-dashboard')">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Dashboard</span>
+                    </button>
+                    <button class="nav-item" onclick="navigateTo('admin-reports')">
+                        <span class="nav-icon">📁</span>
+                        <span class="nav-label">Laporan</span>
+                    </button>
+                    <button class="nav-item" onclick="navigateTo('admin-categories')">
+                        <span class="nav-icon">🏷️</span>
+                        <span class="nav-label">Kategori</span>
+                    </button>
+                    <button class="nav-item" onclick="navigateTo('profile')">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-label">Profil</span>
+                    </button>
+                </nav>
+
+                <!-- Simulated Device Home Bar for iPhone-like aesthetics -->
+                <div class="smartphone-home-bar"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- App Logic Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
